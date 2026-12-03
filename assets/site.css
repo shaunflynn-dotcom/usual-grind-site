@@ -1,0 +1,63 @@
+/* The Usual Grind site: the app's porcelain paper, espresso ink and dial teal, with its wordmark. */
+@font-face { font-family: "Big Shoulders"; src: url("BigShouldersDisplay_800ExtraBold.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Yellowtail"; src: url("Yellowtail_400Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("SchibstedGrotesk_400Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("SchibstedGrotesk_600SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  --bg: #E8EBE5; --surface: #F6F7F3; --line: #D3D9D1; --fg: #1F1712; --muted: #565F59;
+  --accent: #1C6870; --accent-text: #14575F; --panel: #123D42; --panel-fg: #F1E8D8; --amber: #F0C57B;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1614; --surface: #16211F; --line: #26332F; --fg: #F1E8D8; --muted: #A9B5AF;
+    --accent: #5FB3BB; --accent-text: #7CC4CB;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.6 "Schibsted Grotesk", -apple-system, system-ui, sans-serif;
+}
+a { color: var(--accent-text); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.masthead { background: var(--panel); color: var(--panel-fg); }
+.masthead .wrap { display: flex; align-items: center; gap: 18px; padding-top: 28px; padding-bottom: 28px; }
+.masthead img { width: 64px; height: 64px; border-radius: 15px; flex: none; }
+.wordmark { display: inline-flex; flex-direction: column; text-decoration: none; color: inherit; line-height: 1; }
+.wordmark .script { font-family: "Yellowtail", cursive; color: var(--amber); font-size: 26px; margin-bottom: -6px; padding-left: 2px; }
+.wordmark .block { font-family: "Big Shoulders", "Arial Narrow", sans-serif; font-weight: 800; font-size: 46px; letter-spacing: 2.5px; }
+
+.wrap { max-width: 680px; margin: 0 auto; padding-left: 22px; padding-right: 22px; }
+main { padding-top: 36px; padding-bottom: 48px; }
+h1, h2 { font-family: "Big Shoulders", "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.05; margin: 0; }
+h1 { font-size: 46px; margin-bottom: 8px; }
+h2 { font-size: 27px; margin: 34px 0 6px; }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 8px; }
+.updated { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 600; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+.card p:last-child { margin-bottom: 0; }
+.links { display: grid; gap: 12px; margin-top: 22px; }
+.links a {
+  display: block; text-decoration: none; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px;
+}
+.links a strong { display: block; color: var(--accent-text); font-size: 18px; }
+.links a span { color: var(--muted); font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer .wrap { padding-top: 18px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+@media (max-width: 480px) {
+  h1 { font-size: 40px; }
+  .wordmark .block { font-size: 40px; }
+  .masthead img { width: 54px; height: 54px; border-radius: 13px; }
+}
