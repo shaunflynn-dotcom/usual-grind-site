@@ -53,6 +53,15 @@ strong { font-weight: 600; }
 .links a strong { display: block; color: var(--accent-text); font-size: 18px; }
 .links a span { color: var(--muted); font-size: 15px; }
 
+/* The one call to action: the App Store link, in the app's dial teal. */
+.store {
+  display: inline-block; margin: 10px 0 4px; padding: 14px 22px; border-radius: 14px;
+  background: var(--accent); color: #F6F7F3; font-weight: 600; font-size: 18px; text-decoration: none;
+}
+.store:hover { filter: brightness(1.08); }
+.store-note { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+@media (prefers-color-scheme: dark) { .store { color: #0E1614; } }
+
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 footer .wrap { padding-top: 18px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 
